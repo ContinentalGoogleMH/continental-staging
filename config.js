@@ -1,0 +1,2 @@
+/* Public Firebase web application identifiers. Access is controlled by Firestore rules. */
+window.CONTINENTAL_GOOGLE_CONFIG = (location.protocol === "https:" && location.hostname === "continentalgooglemh.github.io" && location.pathname.startsWith("/continental-staging/")) ? {"firebase":{"apiKey":"AIzaSyCH7XK24yjxdIG0yY8D0Z1Yj3nQJ59HLqI","appId":"1:687878810807:web:8751c70fa69adc526bf132","projectId":"continental--staging"}} : null;

@@ -1,0 +1,4 @@
+const CACHE='continental-google-staging-shell-v1', scope=new URL(self.registration.scope), paths=['./','index.html','app.js','provider.js','config.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png','apple-icon.png'].map(x=>new URL(x,scope).href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(x=>x.startsWith('continental-google-staging-shell-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!paths.includes(e.request.url))return;e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request)))});
